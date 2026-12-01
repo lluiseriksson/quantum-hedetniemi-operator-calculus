@@ -1,4 +1,3 @@
-^[[36;1mecho "ALL 20 STANDALONE LEAN 4.36.0 THEOREMS PASSED WITH ZERO WARNINGS AND ZERO FORBIDDEN AXIOMS!"^[[0m
 'QuantumHedetniemi.orth_proj_sum_is_proj' does not depend on any axioms
 'QuantumHedetniemi.two_term_cauchy_schwarz_star' does not depend on any axioms
 'QuantumHedetniemi.three_list_operator_dichotomy' does not depend on any axioms
@@ -15,8 +14,8 @@
 'QuantumHedetniemi.tardif_vertex_counts' does not depend on any axioms
 'QuantumHedetniemi.all_c_ge_1538_from_f1024' depends on axioms: [propext, Quot.sound]
 'QuantumHedetniemi.golay_f901_analytic_c1352' does not depend on any axioms
+'QuantumHedetniemi.golay_f903_analytic_c1355_c1356' does not depend on any axioms
 'QuantumHedetniemi.all_c_ge_1358_analytic_cover' does not depend on any axioms
 'QuantumHedetniemi.polar_stability_h13_exact' does not depend on any axioms
 'QuantumHedetniemi.polar_stability_h1_h27_h30_exact' does not depend on any axioms
 'QuantumHedetniemi.polar_stability_h55_exact' does not depend on any axioms
-ALL 20 STANDALONE LEAN 4.36.0 THEOREMS PASSED WITH ZERO WARNINGS AND ZERO FORBIDDEN AXIOMS!
