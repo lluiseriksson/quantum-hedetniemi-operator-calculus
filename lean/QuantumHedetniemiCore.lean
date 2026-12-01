@@ -78,9 +78,6 @@ local infix:50 " ≼ " => OrderedStarAlg.le
 private theorem neg_add_self (x : A) : (⊖x) ⊕ x = 𝟎 := by
   rw [OrderedStarAlg.add_comm, OrderedStarAlg.add_neg_self]
 
-private theorem add_sub_cancel (x y : A) : (x ⊕ y) ⊕ (⊖y) = x := by
-  rw [OrderedStarAlg.add_assoc, OrderedStarAlg.add_neg_self, OrderedStarAlg.add_zero]
-
 private theorem neg_add (x y : A) : ⊖(x ⊕ y) = (⊖x) ⊕ (⊖y) := by
   have h : (x ⊕ y) ⊕ ((⊖x) ⊕ (⊖y)) = 𝟎 := by
     calc (x ⊕ y) ⊕ ((⊖x) ⊕ (⊖y))

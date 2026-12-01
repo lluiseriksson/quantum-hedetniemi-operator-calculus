@@ -33,8 +33,8 @@ jobs:
         working-directory: lean
         run: |
           lean --version
-          lean -DwarningAsError=true QuantumHedetniemiCore.lean > ../lean_axioms_audit.txt 2>&1
-          cat ../lean_axioms_audit.txt
+          set -o pipefail
+          lean -DwarningAsError=true QuantumHedetniemiCore.lean 2>&1 | tee ../lean_axioms_audit.txt
           if grep -E "sorryAx|Classical\.choice|Lean\.ofReduceBool|Lean\.trustCompiler" ../lean_axioms_audit.txt; then
             echo "FORBIDDEN AXIOM DETECTED!"
             exit 1
