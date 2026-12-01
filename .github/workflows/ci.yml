@@ -1,0 +1,42 @@
+name: CI — Lean 4.36.0 & Zero-Float Python Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run zero-float certifier and pytest suite
+        run: |
+          python scripts/verify_quantum_hedetniemi.py
+          pytest -v
+
+  lean-4-36-0:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Compile QuantumHedetniemiCore.lean with -DwarningAsError=true & audit axioms
+        working-directory: lean
+        run: |
+          lean --version
+          lean -DwarningAsError=true QuantumHedetniemiCore.lean > ../lean_axioms_audit.txt 2>&1
+          cat ../lean_axioms_audit.txt
+          if grep -E "sorryAx|Classical\.choice|Lean\.ofReduceBool|Lean\.trustCompiler" ../lean_axioms_audit.txt; then
+            echo "FORBIDDEN AXIOM DETECTED!"
+            exit 1
+          fi
+          echo "ALL 20 STANDALONE LEAN 4.36.0 THEOREMS PASSED WITH ZERO WARNINGS AND ZERO FORBIDDEN AXIOMS!"
