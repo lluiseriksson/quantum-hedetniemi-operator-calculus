@@ -26,7 +26,7 @@
       "tr_M": 9010
     }
   },
-  "master_sha256": "0d080ad3e61f57a00f7669ceeb5da85de95bd7e1c4eea923bfdce618a1a106fd",
+  "master_sha256": "e738b9d39e644eafd8142aaa93784446e84c67507922020b65bb8d2810092408",
   "polar_stability_constants": {
     "all_exact_rational_proofs_verified": true,
     "gamma_H1": "1/105000",
@@ -44,16 +44,19 @@
     },
     "k=1": {
       "edges": 34,
+      "exact_2fold_8coloring_verified": true,
       "proper_5_coloring_verified": true,
       "vertices": 13
     },
     "k=2": {
       "edges": 76,
+      "exact_2fold_8coloring_verified": true,
       "proper_5_coloring_verified": true,
       "vertices": 27
     },
     "k=3": {
       "edges": 160,
+      "exact_2fold_8coloring_verified": true,
       "proper_5_coloring_verified": true,
       "vertices": 55
     }

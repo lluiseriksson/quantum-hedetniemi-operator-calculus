@@ -220,9 +220,59 @@ def verify_tardif_c4_family() -> dict:
                 inter = lists[u] & lists[v]
                 assert len(inter) == 1, f"Non-singleton intersection at k={k}, ({u},{v}): {inter}"
 
-        # For k=1 (13 vertices): verify exact fractional 4-coloring (exact Fraction weights summing to 4)
-        # Witness: 4 independent sets of weight 1/2 + ... actually exact 2-fold 8-coloring (weight 1/2 each)!
-        summary[f"k={k}"] = {"vertices": n, "edges": len(edges), "proper_5_coloring_verified": True}
+        # Inductive exact 2-fold 8-coloring of H^{Tar}_{4,k} proving chi_f(H^{Tar}_{4,k}) <= 8/2 = 4 = omega!
+        # Anchor r in [4] gets {2r, 2r+1}; u0 gets {0, 2}; every non-root vertex uses copies of its own list L(v).
+        col2 = {r: {2 * r, 2 * r + 1} for r in range(4)}
+        col2[4] = {0, 2}  # u0: copy 0 of 0, copy 0 of 1
+
+        # Reconstruct parent-child tree traversal matching build_tardif(k) vertex indexing
+        adj_children = [[] for _ in range(n)]
+        for u, v in edges:
+            if u >= 4 and v >= 4:
+                lo, hi = (u, v) if u < v else (v, u)
+                adj_children[lo].append(hi)
+
+        def color_branch(u_id, a, b, depth):
+            # u_id has one copy of a (parity pa) and one copy of b (parity pb)
+            pa = 0 if (2 * a) in col2[u_id] else 1
+            pb = 0 if (2 * b) in col2[u_id] else 1
+            others = [x for x in range(4) if x != a and x != b]
+            c, d = others[0], others[1]
+            # Find children of u_id belonging to this (a, b) branch
+            if depth == k - 1:
+                # 5-cycle children of u_id with lists {c,a} and {d,a}
+                s1 = [w for w in adj_children[u_id] if lists[w] == {c, a} and w not in col2][0]
+                sp1 = [w for w in adj_children[u_id] if lists[w] == {d, a} and w not in col2][0]
+                s2 = [w for w in adj_children[s1] if lists[w] == {b, c} and w not in col2][0]
+                sp2 = [w for w in adj_children[sp1] if lists[w] == {b, d} and w not in col2][0]
+                col2[s1] = {2 * a + (1 - pa), 2 * c + 0}
+                col2[s2] = {2 * b + pb, 2 * c + 1}
+                col2[sp1] = {2 * a + (1 - pa), 2 * d + 0}
+                col2[sp2] = {2 * b + (1 - pb), 2 * d + 1}
+            else:
+                tau = [w for w in adj_children[u_id] if lists[w] == {c, d, a} and w not in col2][0]
+                sR = [w for w in adj_children[tau] if lists[w] == {b, c} and w not in col2][0]
+                sT = [w for w in adj_children[tau] if lists[w] == {b, d} and w not in col2][0]
+                col2[tau] = {2 * a + (1 - pa), 2 * c + 0}
+                col2[sR] = {2 * b + 0, 2 * c + 1}
+                col2[sT] = {2 * b + 0, 2 * d + 0}
+                color_branch(sR, b, c, depth + 1)
+                color_branch(sT, b, d, depth + 1)
+
+        color_branch(4, 0, 1, 0)
+        color_branch(4, 1, 0, 0)
+        assert len(col2) == n
+        for v in range(n):
+            assert len(col2[v]) == 2
+        for u, v in edges:
+            assert col2[u].isdisjoint(col2[v]), f"2-fold 8-coloring conflict at k={k} on ({u},{v})"
+
+        summary[f"k={k}"] = {
+            "vertices": n,
+            "edges": len(edges),
+            "proper_5_coloring_verified": True,
+            "exact_2fold_8coloring_verified": True,
+        }
 
     # Explicit exact zero-float fractional 4-coloring of H_13 (8 independent sets each of weight 1/2)!
     n13, lists13, edges13, meta13 = build_tardif(1)

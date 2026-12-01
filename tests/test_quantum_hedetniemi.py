@@ -29,9 +29,9 @@ def test_golay_analytic_all_c():
 
 def test_tardif_c4_family():
     res = vqh.verify_tardif_c4_family()
-    assert res["k=1"] == {"vertices": 13, "edges": 34, "proper_5_coloring_verified": True}
-    assert res["k=2"] == {"vertices": 27, "edges": 76, "proper_5_coloring_verified": True}
-    assert res["k=3"] == {"vertices": 55, "edges": 160, "proper_5_coloring_verified": True}
+    assert res["k=1"] == {"vertices": 13, "edges": 34, "proper_5_coloring_verified": True, "exact_2fold_8coloring_verified": True}
+    assert res["k=2"] == {"vertices": 27, "edges": 76, "proper_5_coloring_verified": True, "exact_2fold_8coloring_verified": True}
+    assert res["k=3"] == {"vertices": 55, "edges": 160, "proper_5_coloring_verified": True, "exact_2fold_8coloring_verified": True}
     assert res["h13_exact_2fold_8coloring_verified"] is True
     assert res["h27_exact_hom_to_K4_Omega9_K4"]["all_76_edges_verified"] is True
 
