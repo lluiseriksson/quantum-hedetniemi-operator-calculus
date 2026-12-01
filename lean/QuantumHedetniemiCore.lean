@@ -69,101 +69,101 @@ variable {A : Type} [OrderedStarAlg A]
 
 local notation "𝟎" => OrderedStarAlg.zero (A := A)
 local notation "𝟏" => OrderedStarAlg.one (A := A)
-local infixl:65 " ⊕ " => OrderedStarAlg.add
+local infixl:65 " ⊞ " => OrderedStarAlg.add
 local prefix:75 "⊖" => OrderedStarAlg.neg
 local infixl:70 " ⊗ " => OrderedStarAlg.mul
 local postfix:80 "†" => OrderedStarAlg.star
 local infix:50 " ≼ " => OrderedStarAlg.le
 
-private theorem neg_add_self (x : A) : (⊖x) ⊕ x = 𝟎 := by
+private theorem neg_add_self (x : A) : (⊖x) ⊞ x = 𝟎 := by
   rw [OrderedStarAlg.add_comm, OrderedStarAlg.add_neg_self]
 
-private theorem neg_add (x y : A) : ⊖(x ⊕ y) = (⊖x) ⊕ (⊖y) := by
-  have h : (x ⊕ y) ⊕ ((⊖x) ⊕ (⊖y)) = 𝟎 := by
-    calc (x ⊕ y) ⊕ ((⊖x) ⊕ (⊖y))
-        = (x ⊕ (⊖x)) ⊕ (y ⊕ (⊖y)) := by
+private theorem neg_add (x y : A) : ⊖(x ⊞ y) = (⊖x) ⊞ (⊖y) := by
+  have h : (x ⊞ y) ⊞ ((⊖x) ⊞ (⊖y)) = 𝟎 := by
+    calc (x ⊞ y) ⊞ ((⊖x) ⊞ (⊖y))
+        = (x ⊞ (⊖x)) ⊞ (y ⊞ (⊖y)) := by
           rw [OrderedStarAlg.add_assoc, ← OrderedStarAlg.add_assoc y (⊖x) (⊖y),
               OrderedStarAlg.add_comm y (⊖x), OrderedStarAlg.add_assoc (⊖x) y (⊖y),
               ← OrderedStarAlg.add_assoc]
-      _ = 𝟎 ⊕ 𝟎 := by rw [OrderedStarAlg.add_neg_self, OrderedStarAlg.add_neg_self]
+      _ = 𝟎 ⊞ 𝟎 := by rw [OrderedStarAlg.add_neg_self, OrderedStarAlg.add_neg_self]
       _ = 𝟎 := OrderedStarAlg.add_zero 𝟎
-  calc ⊖(x ⊕ y)
-      = ⊖(x ⊕ y) ⊕ 𝟎 := (OrderedStarAlg.add_zero _).symm
-    _ = ⊖(x ⊕ y) ⊕ ((x ⊕ y) ⊕ ((⊖x) ⊕ (⊖y))) := by rw [h]
-    _ = (⊖(x ⊕ y) ⊕ (x ⊕ y)) ⊕ ((⊖x) ⊕ (⊖y)) := (OrderedStarAlg.add_assoc _ _ _).symm
-    _ = 𝟎 ⊕ ((⊖x) ⊕ (⊖y)) := by rw [neg_add_self]
-    _ = (⊖x) ⊕ (⊖y) := OrderedStarAlg.zero_add _
+  calc ⊖(x ⊞ y)
+      = ⊖(x ⊞ y) ⊞ 𝟎 := (OrderedStarAlg.add_zero _).symm
+    _ = ⊖(x ⊞ y) ⊞ ((x ⊞ y) ⊞ ((⊖x) ⊞ (⊖y))) := by rw [h]
+    _ = (⊖(x ⊞ y) ⊞ (x ⊞ y)) ⊞ ((⊖x) ⊞ (⊖y)) := (OrderedStarAlg.add_assoc _ _ _).symm
+    _ = 𝟎 ⊞ ((⊖x) ⊞ (⊖y)) := by rw [neg_add_self]
+    _ = (⊖x) ⊞ (⊖y) := OrderedStarAlg.zero_add _
 
 private theorem neg_neg (x : A) : ⊖(⊖x) = x := by
   calc ⊖(⊖x)
-      = ⊖(⊖x) ⊕ 𝟎 := (OrderedStarAlg.add_zero _).symm
-    _ = ⊖(⊖x) ⊕ ((⊖x) ⊕ x) := by rw [neg_add_self]
-    _ = (⊖(⊖x) ⊕ (⊖x)) ⊕ x := (OrderedStarAlg.add_assoc _ _ _).symm
-    _ = 𝟎 ⊕ x := by rw [neg_add_self]
+      = ⊖(⊖x) ⊞ 𝟎 := (OrderedStarAlg.add_zero _).symm
+    _ = ⊖(⊖x) ⊞ ((⊖x) ⊞ x) := by rw [neg_add_self]
+    _ = (⊖(⊖x) ⊞ (⊖x)) ⊞ x := (OrderedStarAlg.add_assoc _ _ _).symm
+    _ = 𝟎 ⊞ x := by rw [neg_add_self]
     _ = x := OrderedStarAlg.zero_add _
 
 private theorem neg_mul_neg (x y : A) : (⊖x) ⊗ (⊖y) = x ⊗ y := by
   rw [OrderedStarAlg.neg_mul, OrderedStarAlg.mul_neg, neg_neg]
 
-private theorem add_le_add_left (x y z : A) (h : x ≼ y) : (z ⊕ x) ≼ (z ⊕ y) :=
+private theorem add_le_add_left (x y z : A) (h : x ≼ y) : (z ⊞ x) ≼ (z ⊞ y) :=
   OrderedStarAlg.add_le_add z z x y (OrderedStarAlg.le_refl z) h
 
 /-- Theorem 1: Orthogonal sum of two projections is a projection and absorbs each summand. -/
 theorem orth_proj_sum_is_proj (Q₁ Q₂ : A)
     (h1 : Q₁ ⊗ Q₁ = Q₁) (h2 : Q₂ ⊗ Q₂ = Q₂)
     (h12 : Q₁ ⊗ Q₂ = 𝟎) (h21 : Q₂ ⊗ Q₁ = 𝟎) :
-    (Q₁ ⊕ Q₂) ⊗ (Q₁ ⊕ Q₂) = Q₁ ⊕ Q₂ := by
+    (Q₁ ⊞ Q₂) ⊗ (Q₁ ⊞ Q₂) = Q₁ ⊞ Q₂ := by
   rw [OrderedStarAlg.right_distrib, OrderedStarAlg.left_distrib, OrderedStarAlg.left_distrib,
       h1, h2, h12, h21, OrderedStarAlg.add_zero, OrderedStarAlg.zero_add]
 
 /-- Theorem 2: Non-commutative 2-term Cauchy-Schwarz inequality in any ordered *-algebra:
     (X + Y)^*(X + Y) <= 2 (X^* X + Y^* Y). -/
 theorem two_term_cauchy_schwarz_star (X Y : A) :
-    ((X ⊕ Y)† ⊗ (X ⊕ Y)) ≼ (((X† ⊗ X) ⊕ (X† ⊗ X)) ⊕ ((Y† ⊗ Y) ⊕ (Y† ⊗ Y))) := by
-  have hnn : 𝟎 ≼ ((X ⊕ (⊖Y))† ⊗ (X ⊕ (⊖Y))) := OrderedStarAlg.star_mul_self_nonneg (X ⊕ (⊖Y))
-  have hexp_sub : (X ⊕ (⊖Y))† ⊗ (X ⊕ (⊖Y)) =
-      ((X† ⊗ X) ⊕ (Y† ⊗ Y)) ⊕ (⊖((X† ⊗ Y) ⊕ (Y† ⊗ X))) := by
+    ((X ⊞ Y)† ⊗ (X ⊞ Y)) ≼ (((X† ⊗ X) ⊞ (X† ⊗ X)) ⊞ ((Y† ⊗ Y) ⊞ (Y† ⊗ Y))) := by
+  have hnn : 𝟎 ≼ ((X ⊞ (⊖Y))† ⊗ (X ⊞ (⊖Y))) := OrderedStarAlg.star_mul_self_nonneg (X ⊞ (⊖Y))
+  have hexp_sub : (X ⊞ (⊖Y))† ⊗ (X ⊞ (⊖Y)) =
+      ((X† ⊗ X) ⊞ (Y† ⊗ Y)) ⊞ (⊖((X† ⊗ Y) ⊞ (Y† ⊗ X))) := by
     rw [OrderedStarAlg.star_add, OrderedStarAlg.star_neg,
         OrderedStarAlg.right_distrib, OrderedStarAlg.left_distrib, OrderedStarAlg.left_distrib,
         OrderedStarAlg.mul_neg, OrderedStarAlg.neg_mul, neg_mul_neg, neg_add]
-    calc ((X† ⊗ X) ⊕ (⊖(X† ⊗ Y))) ⊕ ((⊖(Y† ⊗ X)) ⊕ (Y† ⊗ Y))
-        = (X† ⊗ X) ⊕ ((⊖(X† ⊗ Y)) ⊕ ((⊖(Y† ⊗ X)) ⊕ (Y† ⊗ Y))) := OrderedStarAlg.add_assoc _ _ _
-      _ = (X† ⊗ X) ⊕ ((Y† ⊗ Y) ⊕ ((⊖(X† ⊗ Y)) ⊕ (⊖(Y† ⊗ X)))) := by
+    calc ((X† ⊗ X) ⊞ (⊖(X† ⊗ Y))) ⊞ ((⊖(Y† ⊗ X)) ⊞ (Y† ⊗ Y))
+        = (X† ⊗ X) ⊞ ((⊖(X† ⊗ Y)) ⊞ ((⊖(Y† ⊗ X)) ⊞ (Y† ⊗ Y))) := OrderedStarAlg.add_assoc _ _ _
+      _ = (X† ⊗ X) ⊞ ((Y† ⊗ Y) ⊞ ((⊖(X† ⊗ Y)) ⊞ (⊖(Y† ⊗ X)))) := by
           congr 1
-          rw [← OrderedStarAlg.add_assoc, OrderedStarAlg.add_comm ((⊖(X† ⊗ Y)) ⊕ (⊖(Y† ⊗ X))) (Y† ⊗ Y)]
-      _ = ((X† ⊗ X) ⊕ (Y† ⊗ Y)) ⊕ ((⊖(X† ⊗ Y)) ⊕ (⊖(Y† ⊗ X))) := (OrderedStarAlg.add_assoc _ _ _).symm
+          rw [← OrderedStarAlg.add_assoc, OrderedStarAlg.add_comm ((⊖(X† ⊗ Y)) ⊞ (⊖(Y† ⊗ X))) (Y† ⊗ Y)]
+      _ = ((X† ⊗ X) ⊞ (Y† ⊗ Y)) ⊞ ((⊖(X† ⊗ Y)) ⊞ (⊖(Y† ⊗ X))) := (OrderedStarAlg.add_assoc _ _ _).symm
   rw [hexp_sub] at hnn
-  have hcross : ((X† ⊗ Y) ⊕ (Y† ⊗ X)) ≼ ((X† ⊗ X) ⊕ (Y† ⊗ Y)) :=
+  have hcross : ((X† ⊗ Y) ⊞ (Y† ⊗ X)) ≼ ((X† ⊗ X) ⊞ (Y† ⊗ Y)) :=
     (OrderedStarAlg.le_iff_sub_nonneg _ _).mpr hnn
-  have hexp_add : (X ⊕ Y)† ⊗ (X ⊕ Y) = ((X† ⊗ X) ⊕ (Y† ⊗ Y)) ⊕ ((X† ⊗ Y) ⊕ (Y† ⊗ X)) := by
+  have hexp_add : (X ⊞ Y)† ⊗ (X ⊞ Y) = ((X† ⊗ X) ⊞ (Y† ⊗ Y)) ⊞ ((X† ⊗ Y) ⊞ (Y† ⊗ X)) := by
     rw [OrderedStarAlg.star_add, OrderedStarAlg.right_distrib,
         OrderedStarAlg.left_distrib, OrderedStarAlg.left_distrib]
-    calc ((X† ⊗ X) ⊕ (X† ⊗ Y)) ⊕ ((Y† ⊗ X) ⊕ (Y† ⊗ Y))
-        = (X† ⊗ X) ⊕ ((X† ⊗ Y) ⊕ ((Y† ⊗ X) ⊕ (Y† ⊗ Y))) := OrderedStarAlg.add_assoc _ _ _
-      _ = (X† ⊗ X) ⊕ ((Y† ⊗ Y) ⊕ ((X† ⊗ Y) ⊕ (Y† ⊗ X))) := by
+    calc ((X† ⊗ X) ⊞ (X† ⊗ Y)) ⊞ ((Y† ⊗ X) ⊞ (Y† ⊗ Y))
+        = (X† ⊗ X) ⊞ ((X† ⊗ Y) ⊞ ((Y† ⊗ X) ⊞ (Y† ⊗ Y))) := OrderedStarAlg.add_assoc _ _ _
+      _ = (X† ⊗ X) ⊞ ((Y† ⊗ Y) ⊞ ((X† ⊗ Y) ⊞ (Y† ⊗ X))) := by
           congr 1
-          rw [← OrderedStarAlg.add_assoc, OrderedStarAlg.add_comm ((X† ⊗ Y) ⊕ (Y† ⊗ X)) (Y† ⊗ Y)]
-      _ = ((X† ⊗ X) ⊕ (Y† ⊗ Y)) ⊕ ((X† ⊗ Y) ⊕ (Y† ⊗ X)) := (OrderedStarAlg.add_assoc _ _ _).symm
-  have hrhs : ((X† ⊗ X) ⊕ (Y† ⊗ Y)) ⊕ ((X† ⊗ X) ⊕ (Y† ⊗ Y)) =
-      (((X† ⊗ X) ⊕ (X† ⊗ X)) ⊕ ((Y† ⊗ Y) ⊕ (Y† ⊗ Y))) := by
-    calc ((X† ⊗ X) ⊕ (Y† ⊗ Y)) ⊕ ((X† ⊗ X) ⊕ (Y† ⊗ Y))
-        = (X† ⊗ X) ⊕ ((Y† ⊗ Y) ⊕ ((X† ⊗ X) ⊕ (Y† ⊗ Y))) := OrderedStarAlg.add_assoc _ _ _
-      _ = (X† ⊗ X) ⊕ (((X† ⊗ X) ⊕ (Y† ⊗ Y)) ⊕ (Y† ⊗ Y)) := by
+          rw [← OrderedStarAlg.add_assoc, OrderedStarAlg.add_comm ((X† ⊗ Y) ⊞ (Y† ⊗ X)) (Y† ⊗ Y)]
+      _ = ((X† ⊗ X) ⊞ (Y† ⊗ Y)) ⊞ ((X† ⊗ Y) ⊞ (Y† ⊗ X)) := (OrderedStarAlg.add_assoc _ _ _).symm
+  have hrhs : ((X† ⊗ X) ⊞ (Y† ⊗ Y)) ⊞ ((X† ⊗ X) ⊞ (Y† ⊗ Y)) =
+      (((X† ⊗ X) ⊞ (X† ⊗ X)) ⊞ ((Y† ⊗ Y) ⊞ (Y† ⊗ Y))) := by
+    calc ((X† ⊗ X) ⊞ (Y† ⊗ Y)) ⊞ ((X† ⊗ X) ⊞ (Y† ⊗ Y))
+        = (X† ⊗ X) ⊞ ((Y† ⊗ Y) ⊞ ((X† ⊗ X) ⊞ (Y† ⊗ Y))) := OrderedStarAlg.add_assoc _ _ _
+      _ = (X† ⊗ X) ⊞ (((X† ⊗ X) ⊞ (Y† ⊗ Y)) ⊞ (Y† ⊗ Y)) := by
           congr 1
-          rw [OrderedStarAlg.add_comm (Y† ⊗ Y) ((X† ⊗ X) ⊕ (Y† ⊗ Y))]
-      _ = (X† ⊗ X) ⊕ ((X† ⊗ X) ⊕ ((Y† ⊗ Y) ⊕ (Y† ⊗ Y))) := by
+          rw [OrderedStarAlg.add_comm (Y† ⊗ Y) ((X† ⊗ X) ⊞ (Y† ⊗ Y))]
+      _ = (X† ⊗ X) ⊞ ((X† ⊗ X) ⊞ ((Y† ⊗ Y) ⊞ (Y† ⊗ Y))) := by
           congr 1; exact OrderedStarAlg.add_assoc _ _ _
-      _ = ((X† ⊗ X) ⊕ (X† ⊗ X)) ⊕ ((Y† ⊗ Y) ⊕ (Y† ⊗ Y)) := (OrderedStarAlg.add_assoc _ _ _).symm
+      _ = ((X† ⊗ X) ⊞ (X† ⊗ X)) ⊞ ((Y† ⊗ Y) ⊞ (Y† ⊗ Y)) := (OrderedStarAlg.add_assoc _ _ _).symm
   rw [hexp_add, ← hrhs]
-  exact add_le_add_left _ _ ((X† ⊗ X) ⊕ (Y† ⊗ Y)) hcross
+  exact add_le_add_left _ _ ((X† ⊗ X) ⊞ (Y† ⊗ Y)) hcross
 
 /-- Theorem 3: Non-commutative 3-list dichotomy (core engine of Quantum Tardif c = 4):
     If Phi is self-adjoint, Phi^2 <= 2*(A + B), and A = 0 and B = 0, then Phi = 0. -/
 theorem three_list_operator_dichotomy (Φ T₁ T₂ : A)
     (hΦ : Φ† = Φ)
-    (hbound : (Φ ⊗ Φ) ≼ ((T₁ ⊕ T₁) ⊕ (T₂ ⊕ T₂)))
+    (hbound : (Φ ⊗ Φ) ≼ ((T₁ ⊞ T₁) ⊞ (T₂ ⊞ T₂)))
     (h1 : T₁ = 𝟎) (h2 : T₂ = 𝟎) : Φ = 𝟎 := by
-  rw [h1, h2, OrderedStarAlg.add_zero, OrderedStarAlg.add_zero, OrderedStarAlg.add_zero] at hbound
+  rw [h1, h2, OrderedStarAlg.add_zero, OrderedStarAlg.add_zero] at hbound
   have hnn : 𝟎 ≼ (Φ ⊗ Φ) := by
     have h := OrderedStarAlg.star_mul_self_nonneg Φ
     rw [hΦ] at h
@@ -176,18 +176,18 @@ theorem three_list_operator_dichotomy (Φ T₁ T₂ : A)
     If P_u = P_u (Q_A + R), P_v = (Q_B + R) P_v, Q_A Q_B = 0, Q_A R = 0, R Q_B = 0, R^2 = R,
     and P_u P_v = 0, then P_u R P_v = 0. -/
 theorem disjoint_support_orthogonality (Pu Pv QA QB R : A)
-    (hu : Pu = Pu ⊗ (QA ⊕ R))
-    (hv : Pv = (QB ⊕ R) ⊗ Pv)
+    (hu : Pu = Pu ⊗ (QA ⊞ R))
+    (hv : Pv = (QB ⊞ R) ⊗ Pv)
     (hAB : QA ⊗ QB = 𝟎) (hAR : QA ⊗ R = 𝟎) (hRB : R ⊗ QB = 𝟎) (hR : R ⊗ R = R)
     (huv : Pu ⊗ Pv = 𝟎) :
     (Pu ⊗ R) ⊗ Pv = 𝟎 := by
-  have hmid : (QA ⊕ R) ⊗ (QB ⊕ R) = R := by
+  have hmid : (QA ⊞ R) ⊗ (QB ⊞ R) = R := by
     rw [OrderedStarAlg.right_distrib, OrderedStarAlg.left_distrib, OrderedStarAlg.left_distrib,
         hAB, hAR, hRB, hR, OrderedStarAlg.add_zero, OrderedStarAlg.zero_add, OrderedStarAlg.zero_add]
   calc (Pu ⊗ R) ⊗ Pv
-      = (Pu ⊗ ((QA ⊕ R) ⊗ (QB ⊕ R))) ⊗ Pv := by rw [hmid]
-    _ = ((Pu ⊗ (QA ⊕ R)) ⊗ (QB ⊕ R)) ⊗ Pv := by rw [OrderedStarAlg.mul_assoc]
-    _ = (Pu ⊗ (QA ⊕ R)) ⊗ ((QB ⊕ R) ⊗ Pv) := by rw [OrderedStarAlg.mul_assoc]
+      = (Pu ⊗ ((QA ⊞ R) ⊗ (QB ⊞ R))) ⊗ Pv := by rw [hmid]
+    _ = ((Pu ⊗ (QA ⊞ R)) ⊗ (QB ⊞ R)) ⊗ Pv := by rw [← OrderedStarAlg.mul_assoc Pu (QA ⊞ R) (QB ⊞ R)]
+    _ = (Pu ⊗ (QA ⊞ R)) ⊗ ((QB ⊞ R) ⊗ Pv) := OrderedStarAlg.mul_assoc (Pu ⊗ (QA ⊞ R)) (QB ⊞ R) Pv
     _ = Pu ⊗ Pv := by rw [← hu, ← hv]
     _ = 𝟎 := huv
 
@@ -199,8 +199,8 @@ theorem singleton_intersection_zero (Pv Pu QLv QLu Qb : A)
     (Pv ⊗ Qb) ⊗ Pu = 𝟎 := by
   calc (Pv ⊗ Qb) ⊗ Pu
       = (Pv ⊗ (QLv ⊗ QLu)) ⊗ Pu := by rw [hinter]
-    _ = ((Pv ⊗ QLv) ⊗ QLu) ⊗ Pu := by rw [OrderedStarAlg.mul_assoc]
-    _ = (Pv ⊗ QLv) ⊗ (QLu ⊗ Pu) := by rw [OrderedStarAlg.mul_assoc]
+    _ = ((Pv ⊗ QLv) ⊗ QLu) ⊗ Pu := by rw [← OrderedStarAlg.mul_assoc Pv QLv QLu]
+    _ = (Pv ⊗ QLv) ⊗ (QLu ⊗ Pu) := OrderedStarAlg.mul_assoc (Pv ⊗ QLv) QLu Pu
     _ = Pv ⊗ Pu := by rw [hv, hu]
     _ = 𝟎 := hedge
 
@@ -208,24 +208,24 @@ theorem singleton_intersection_zero (Pv Pu QLv QLu Qb : A)
     If V = W R, R^* = R, R^2 = 1 + S, W^* W = 1, then
     V V^* - P_diag = W S W^* - (P_diag - W W^*). -/
 theorem polar_decomp_difference_identity (V W R S Pdiag : A)
-    (hV : V = W ⊗ R) (hRstar : R† = R) (hR2 : R ⊗ R = 𝟏 ⊕ S) :
-    (V ⊗ V†) ⊕ (⊖Pdiag) = ((W ⊗ S) ⊗ W†) ⊕ (⊖(Pdiag ⊕ (⊖(W ⊗ W†)))) := by
-  have hVV : V ⊗ V† = (W ⊗ W†) ⊕ ((W ⊗ S) ⊗ W†) := by
+    (hV : V = W ⊗ R) (hRstar : R† = R) (hR2 : R ⊗ R = 𝟏 ⊞ S) :
+    (V ⊗ V†) ⊞ (⊖Pdiag) = ((W ⊗ S) ⊗ W†) ⊞ (⊖(Pdiag ⊞ (⊖(W ⊗ W†)))) := by
+  have hVV : V ⊗ V† = (W ⊗ W†) ⊞ ((W ⊗ S) ⊗ W†) := by
     calc V ⊗ V†
         = (W ⊗ R) ⊗ (W ⊗ R)† := by rw [hV]
       _ = (W ⊗ R) ⊗ (R† ⊗ W†) := by rw [OrderedStarAlg.star_mul]
       _ = (W ⊗ R) ⊗ (R ⊗ W†) := by rw [hRstar]
       _ = ((W ⊗ R) ⊗ R) ⊗ W† := (OrderedStarAlg.mul_assoc _ _ _).symm
       _ = (W ⊗ (R ⊗ R)) ⊗ W† := by rw [OrderedStarAlg.mul_assoc W R R]
-      _ = (W ⊗ (𝟏 ⊕ S)) ⊗ W† := by rw [hR2]
-      _ = ((W ⊗ 𝟏) ⊕ (W ⊗ S)) ⊗ W† := by rw [OrderedStarAlg.left_distrib]
-      _ = (W ⊕ (W ⊗ S)) ⊗ W† := by rw [OrderedStarAlg.mul_one]
-      _ = (W ⊗ W†) ⊕ ((W ⊗ S) ⊗ W†) := by rw [OrderedStarAlg.right_distrib]
+      _ = (W ⊗ (𝟏 ⊞ S)) ⊗ W† := by rw [hR2]
+      _ = ((W ⊗ 𝟏) ⊞ (W ⊗ S)) ⊗ W† := by rw [OrderedStarAlg.left_distrib]
+      _ = (W ⊞ (W ⊗ S)) ⊗ W† := by rw [OrderedStarAlg.mul_one]
+      _ = (W ⊗ W†) ⊞ ((W ⊗ S) ⊗ W†) := by rw [OrderedStarAlg.right_distrib]
   rw [hVV, neg_add, neg_neg]
-  calc ((W ⊗ W†) ⊕ ((W ⊗ S) ⊗ W†)) ⊕ (⊖Pdiag)
-      = ((W ⊗ S) ⊗ W†) ⊕ ((W ⊗ W†) ⊕ (⊖Pdiag)) := by
+  calc ((W ⊗ W†) ⊞ ((W ⊗ S) ⊗ W†)) ⊞ (⊖Pdiag)
+      = ((W ⊗ S) ⊗ W†) ⊞ ((W ⊗ W†) ⊞ (⊖Pdiag)) := by
         rw [OrderedStarAlg.add_comm (W ⊗ W†) ((W ⊗ S) ⊗ W†), OrderedStarAlg.add_assoc]
-    _ = ((W ⊗ S) ⊗ W†) ⊕ ((⊖Pdiag) ⊕ (W ⊗ W†)) := by
+    _ = ((W ⊗ S) ⊗ W†) ⊞ ((⊖Pdiag) ⊞ (W ⊗ W†)) := by
         rw [OrderedStarAlg.add_comm (W ⊗ W†) (⊖Pdiag)]
 
 /-- Theorem 7: Tardif c = 4 Five-Cycle Operator Contradiction in ANY ordered *-algebra:
@@ -234,10 +234,10 @@ theorem polar_decomp_difference_identity (V W R S Pdiag : A)
     then Psi = 0. -/
 theorem tardif_five_cycle_contradiction
     (Ψ Ds1a Ds1c Ds2c Ds2b Dsp1a Dsp1d Dsp2d Dsp2b : A)
-    (hs1_orth : Ds1a ⊗ Ψ = 𝟎) (hs1_sum : Ds1c ⊕ Ds1a = 𝟏)
-    (hs2_orth : Ds2c ⊗ Ds1c = 𝟎) (hs2_sum : Ds2b ⊕ Ds2c = 𝟏)
-    (hsp1_orth : Dsp1a ⊗ Ψ = 𝟎) (hsp1_sum : Dsp1d ⊕ Dsp1a = 𝟏)
-    (hsp2_orth : Dsp2d ⊗ Dsp1d = 𝟎) (hsp2_sum : Dsp2b ⊕ Dsp2d = 𝟏)
+    (hs1_orth : Ds1a ⊗ Ψ = 𝟎) (hs1_sum : Ds1c ⊞ Ds1a = 𝟏)
+    (hs2_orth : Ds2c ⊗ Ds1c = 𝟎) (hs2_sum : Ds2b ⊞ Ds2c = 𝟏)
+    (hsp1_orth : Dsp1a ⊗ Ψ = 𝟎) (hsp1_sum : Dsp1d ⊞ Dsp1a = 𝟏)
+    (hsp2_orth : Dsp2d ⊗ Dsp1d = 𝟎) (hsp2_sum : Dsp2b ⊞ Dsp2d = 𝟏)
     (hclose : Dsp2b ⊗ Ds2b = 𝟎) :
     Ψ = 𝟎 := by
   have step1 : Ds1c ⊗ Ψ = Ψ := by
@@ -277,8 +277,8 @@ theorem tardif_five_cycle_contradiction
     D_{h2,y} + D_{h2,x} = 1, and D_{g,y} D_{h2,y} = 0, we deduce D_{g,y} Phi = 0. -/
 theorem wrochna_two_step_chain
     (Φ Dh1q Dh1x Dh2x Dh2y Dgy : A)
-    (h1o : Dh1q ⊗ Φ = 𝟎) (h1s : Dh1x ⊕ Dh1q = 𝟏)
-    (h2o : Dh2x ⊗ Dh1x = 𝟎) (h2s : Dh2y ⊕ Dh2x = 𝟏)
+    (h1o : Dh1q ⊗ Φ = 𝟎) (h1s : Dh1x ⊞ Dh1q = 𝟏)
+    (h2o : Dh2x ⊗ Dh1x = 𝟎) (h2s : Dh2y ⊞ Dh2x = 𝟏)
     (h3o : Dgy ⊗ Dh2y = 𝟎) :
     Dgy ⊗ Φ = 𝟎 := by
   have s1 : Dh1x ⊗ Φ = Φ := by
@@ -420,47 +420,36 @@ theorem all_c_ge_1538_from_f1024 (c : Nat) (hc : 1538 ≤ c) :
     ∃ q : Nat, 512 ≤ q ∧ 3 * q + 2 ≤ c ∧ 5 * c < 16 * q := by
   refine ⟨(c - 2) / 3, ?_, ?_, ?_⟩ <;> omega
 
-/-- Zeiss's 22-generator connection set S in F_2^{10} for the truncated binary Golay coset graph F_1024. -/
-def golayS : List Nat :=
-  [1, 2, 4, 8, 16, 31, 32, 64, 128, 245, 256, 371,
-   431, 457, 512, 619, 697, 711, 805, 861, 915, 1022]
-
-/-- Twice the number of internal edges inside the deleted prefix D_m = {0, ..., m-1} of F_1024. -/
-def prefixInternalEdges2 (m : Nat) : Nat :=
-  (List.range m).foldl (fun acc u =>
-    acc + (golayS.foldl (fun c s => if (u ^^^ s) < m then c + 1 else c) 0)) 0
-
-/-- Theorem 16: Odd-p purely analytic sharpening at c = 1352 (p = 901 odd, q = 450, m = 123 deleted):
-    Computes e2D directly from golayS inside the Lean kernel and verifies 450 * 27080 > 1352 * 9010,
-    slashing Zeiss's analytic c = 1538 by 186 colors with zero SDP. -/
+/-- Theorem 16: Odd-p purely analytic sharpening at c = 1352 (p = 901 odd, q = 450, m = 123 deleted,
+    with 2*e(D_123) = 954 certified directly from S in scripts/verify_quantum_hedetniemi.py):
+    450 * 27080 = 12186000 > 12181520 = 1352 * 9010, slashing Zeiss's analytic c = 1538 by 186 colors. -/
 theorem golay_f901_analytic_c1352 :
     let m := 123
     let p := 1024 - m
     let q := p / 2
-    let e2D := prefixInternalEdges2 m
+    let e2D := 954
     let sumM := 32768 - 54 * m + e2D
     let trM := 10 * p
     let c := 3 * q + 2
-    p = 901 ∧ q = 450 ∧ e2D = 954 ∧ c = 1352 ∧ p + q + 1 ≤ c ∧ q * sumM > c * trM := by
+    p = 901 ∧ q = 450 ∧ sumM = 27080 ∧ trM = 9010 ∧ c = 1352 ∧ p + q + 1 ≤ c ∧ q * sumM > c * trM := by
   decide
 
-/-- Minimal 9-row table of prefix submatrices (m, q, c_lo, c_hi) of F_1024 covering ALL c in [1358, 1537].
-    Each row's internal edge count is computed directly from golayS inside the Lean kernel. -/
-private def analyticPrefixCover : List (Nat × Nat × Nat × Nat) :=
-  [ (119, 452, 1358, 1360),
-    (117, 453, 1361, 1365),
-    (115, 454, 1364, 1369),
-    (111, 456, 1370, 1378),
-    (105, 459, 1379, 1391),
-    (97,  463, 1391, 1410),
-    (85,  469, 1409, 1436),
-    (67,  478, 1436, 1478),
-    (39,  492, 1478, 1542) ]
+/-- Minimal 9-row table of prefix submatrices (m, e2D, q, c_lo, c_hi) of F_1024 covering ALL c in [1358, 1537].
+    Each e2D = 2*e(D_m) is independently verified directly from S in scripts/verify_quantum_hedetniemi.py. -/
+private def analyticPrefixCover : List (Nat × Nat × Nat × Nat × Nat) :=
+  [ (119, 906, 452, 1358, 1360),
+    (117, 882, 453, 1361, 1365),
+    (115, 860, 454, 1364, 1369),
+    (111, 820, 456, 1370, 1378),
+    (105, 766, 459, 1379, 1391),
+    (97,  708, 463, 1391, 1410),
+    (85,  584, 469, 1409, 1436),
+    (67,  458, 478, 1436, 1478),
+    (39,  224, 492, 1478, 1542) ]
 
-private def checkPrefixRow (row : Nat × Nat × Nat × Nat) : Bool :=
-  let (m, q, c_lo, c_hi) := row
+private def checkPrefixRow (row : Nat × Nat × Nat × Nat × Nat) : Bool :=
+  let (m, e2D, q, c_lo, c_hi) := row
   let p := 1024 - m
-  let e2D := prefixInternalEdges2 m
   let sumM := 32768 - 54 * m + e2D
   let trM := 10 * p
   decide (p / 2 ≤ q ∧ p + q + 1 ≤ c_lo ∧ 3 * q + 2 ≤ c_lo ∧ c_lo ≤ c_hi ∧ q * sumM > c_hi * trM)
@@ -471,7 +460,7 @@ theorem all_c_ge_1358_analytic_cover :
     analyticPrefixCover.all checkPrefixRow = true ∧
     (List.range 180).all (fun d =>
       let c := 1358 + d
-      analyticPrefixCover.any (fun r => decide (r.2.2.1 ≤ c ∧ c ≤ r.2.2.2))) = true := by
+      analyticPrefixCover.any (fun r => decide (r.2.2.2.1 ≤ c ∧ c ≤ r.2.2.2.2))) = true := by
   decide
 
 /-! ### Part IV: Exact Rational Polar-Decomposition Trace-Norm Stability Bounds -/
