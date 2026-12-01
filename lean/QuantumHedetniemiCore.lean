@@ -7,21 +7,21 @@ zero Lean.ofReduceBool) accompanying:
 Author: Lluis Eriksson (Independent Researcher, Ostersund, Sweden)
 License: MIT
 
-Core formalized results (20 standalone theorems):
-  Part I   (Theorems 1-6):   Abstract non-commutative ordered *-algebra calculus
-                             (Zeiss 2-list complementarity, singleton orthogonality,
-                              NEW 2-term Cauchy-Schwarz & 3-list dichotomy,
-                              NEW disjoint-support orthogonality P_u R P_v = 0,
-                              NEW polar-decomposition difference identity).
-  Part II  (Theorems 7-9):   Generalized 3-wide m-coloring product coloring (odd or even m,
-                             arbitrary c >= max(m+q+1, 3q+2)), F_1024 all-c >= 1538 overlap,
-                             and F_901 odd-p purely analytic sharpening c = 1352 + all c >= 1358.
-  Part III (Theorems 10-13): Tardif c=4 edge adjacencies, 5-cycle operator contradiction
-                             in arbitrary ordered *-algebras, and H^{Tar}_{4,k} orders (13, 27, 55).
-  Part IV  (Theorems 14-15): Wrochna c>=5 edge adjacencies and H_30 operator contradiction.
-  Part V   (Theorems 16-20): Exact rational Polar-Decomposition Trace-Norm Stability constants
-                             for H_13 (1/324), H_27 (1/105000), H_1 (1/105000),
-                             H_30 (1/4700000), and H_55 (1/6800000000).
+Core formalized results (21 standalone theorems):
+  Part I   (Theorems 1-8):   Abstract non-commutative ordered *-algebra calculus
+                             (orthogonal projection sum, 2-term Cauchy-Schwarz & 3-list dichotomy,
+                              disjoint-support orthogonality P_u R P_v = 0, singleton intersection,
+                              polar-decomposition difference identity, Tardif 5-cycle contradiction,
+                              and Wrochna 2-step chain propagation).
+  Part II  (Theorems 9-14):  Combinatorial walk-partition & adjacency lemmas
+                             (3-wide partition properties, Tardif c=4 edge adjacencies,
+                              Wrochna chain adjacency, and H^{Tar}_{4,k} vertex counts 13, 27, 55).
+  Part III (Theorems 15-18): Purely analytic all-c refutation from F_1024 and prefix submatrices
+                             (all c >= 1538 overlap, odd-p c=1352 at p=901, odd-p c in {1355,1356}
+                              at p=903, and 9-row gapless prefix cover for all c in [1358, 1537]).
+  Part IV  (Theorems 19-21): Exact rational Polar-Decomposition Trace-Norm Stability constants
+                             for H_13 (1/324), H_1 & H_27 (1/105000), H_30 (1/4700000),
+                             and H_55 (1/6800000000).
 -/
 
 namespace QuantumHedetniemi
@@ -420,7 +420,7 @@ theorem all_c_ge_1538_from_f1024 (c : Nat) (hc : 1538 ≤ c) :
     ∃ q : Nat, 512 ≤ q ∧ 3 * q + 2 ≤ c ∧ 5 * c < 16 * q := by
   refine ⟨(c - 2) / 3, ?_, ?_, ?_⟩ <;> omega
 
-/-- Theorem 16: Odd-p purely analytic sharpening at c = 1352 (p = 901 odd, q = 450, m = 123 deleted,
+/-- Theorem 16: Odd-p purely analytic sharpening at c = 1352 (p = 901 odd, q = 450, r = 123 deleted,
     with 2*e(D_123) = 954 certified directly from S in scripts/verify_quantum_hedetniemi.py):
     450 * 27080 = 12186000 > 12181520 = 1352 * 9010, slashing Zeiss's analytic c = 1538 by 186 colors. -/
 theorem golay_f901_analytic_c1352 :
@@ -434,8 +434,22 @@ theorem golay_f901_analytic_c1352 :
     p = 901 ∧ q = 450 ∧ sumM = 27080 ∧ trM = 9010 ∧ c = 1352 ∧ p + q + 1 ≤ c ∧ q * sumM > c * trM := by
   decide
 
-/-- Minimal 9-row table of prefix submatrices (m, e2D, q, c_lo, c_hi) of F_1024 covering ALL c in [1358, 1537].
-    Each e2D = 2*e(D_m) is independently verified directly from S in scripts/verify_quantum_hedetniemi.py. -/
+/-- Theorem 17: Odd-p purely analytic cover of c in {1355, 1356} (p = 903 odd, q = 451, r = 121 deleted,
+    with 2*e(D_121) = 930 certified directly from S in scripts/verify_quantum_hedetniemi.py):
+    451 * 27164 = 12250964 > 12244680 = 1356 * 9030 (margin 6284). -/
+theorem golay_f903_analytic_c1355_c1356 :
+    let m := 121
+    let p := 1024 - m
+    let q := p / 2
+    let e2D := 930
+    let sumM := 32768 - 54 * m + e2D
+    let trM := 10 * p
+    p = 903 ∧ q = 451 ∧ sumM = 27164 ∧ trM = 9030 ∧
+    p + q + 1 ≤ 1355 ∧ 3 * q + 2 ≤ 1355 ∧ q * sumM > 1356 * trM := by
+  decide
+
+/-- Minimal 9-row table of prefix submatrices (r, e2D, q, c_lo, c_hi) of F_1024 covering ALL c in [1358, 1537].
+    Each e2D = 2*e(D_r) is independently verified directly from S in scripts/verify_quantum_hedetniemi.py. -/
 private def analyticPrefixCover : List (Nat × Nat × Nat × Nat × Nat) :=
   [ (119, 906, 452, 1358, 1360),
     (117, 882, 453, 1361, 1365),
@@ -454,7 +468,7 @@ private def checkPrefixRow (row : Nat × Nat × Nat × Nat × Nat) : Bool :=
   let trM := 10 * p
   decide (p / 2 ≤ q ∧ p + q + 1 ≤ c_lo ∧ 3 * q + 2 ≤ c_lo ∧ c_lo ≤ c_hi ∧ q * sumM > c_hi * trM)
 
-/-- Theorem 17: Every integer c in [1358, 1537] (and hence every c >= 1358 together with Theorem 15)
+/-- Theorem 18: Every integer c in [1358, 1537] (and hence every c >= 1358 together with Theorem 15)
     is covered purely analytically by principal submatrices of A + 10I on F_1024. -/
 theorem all_c_ge_1358_analytic_cover :
     analyticPrefixCover.all checkPrefixRow = true ∧
@@ -465,13 +479,13 @@ theorem all_c_ge_1358_analytic_cover :
 
 /-! ### Part IV: Exact Rational Polar-Decomposition Trace-Norm Stability Bounds -/
 
-/-- Theorem 18: Exact rational stability bound for H_13 (13v, chi_f = 4, chi_{C*} = 5):
+/-- Theorem 19: Exact rational stability bound for H_13 (13v, chi_f = 4, chi_{C*} = 5):
     tau(S_A) > 1/324, certifying chi_{qc}(H_13^{vee r}) >= (4 + 1/324) * r for all r >= 1. -/
 theorem polar_stability_h13_exact :
     35 < 324 ∧ 256 * 324 < (324 - 35) * (324 - 35) := by
   decide
 
-/-- Theorem 19: Exact rational stability bounds for H_1 (16v), H_27 (27v), and H_30 (30v):
+/-- Theorem 20: Exact rational stability bounds for H_1 (16v), H_27 (27v), and H_30 (30v):
     - H_1:  e = 1/105000 with s = 1/324 (s^2 >= e) satisfies 10*(25*e + 8*s) < (1-e)^2 / 4.
     - H_27: e = 1/105000 satisfies 100*e < ((1-e)^2/32 - 22*e)^2.
     - H_30: e = 1/4700000 with s = 1/2167 (s^2 >= e) satisfies 10*(60*e + 24*s) < (1-e)^2 / 9. -/
@@ -490,7 +504,7 @@ theorem polar_stability_h1_h27_h30_exact :
      90 * (60 * 2167 + 24 * 4700000) * 4700000 < 2167 * (4700000 - 1) * (4700000 - 1)) := by
   decide
 
-/-- Theorem 20: Exact rational stability bound for Tardif's 55-vertex c = 4 second factor H_55:
+/-- Theorem 21: Exact rational stability bound for Tardif's 55-vertex c = 4 second factor H_55:
     e = 1/6800000000, s = 1/82462 (s^2 >= e) implies d0 = (1-e)/2,
     d1 = d0^2/8 - 5e - 2s > 312/10000 (0.0312), d2 = d1^2/8 - 5e - 2s > 17e + 8s. -/
 theorem polar_stability_h55_exact :
@@ -524,6 +538,7 @@ end QuantumHedetniemi
 #print axioms QuantumHedetniemi.tardif_vertex_counts
 #print axioms QuantumHedetniemi.all_c_ge_1538_from_f1024
 #print axioms QuantumHedetniemi.golay_f901_analytic_c1352
+#print axioms QuantumHedetniemi.golay_f903_analytic_c1355_c1356
 #print axioms QuantumHedetniemi.all_c_ge_1358_analytic_cover
 #print axioms QuantumHedetniemi.polar_stability_h13_exact
 #print axioms QuantumHedetniemi.polar_stability_h1_h27_h30_exact
